@@ -185,12 +185,12 @@ in
       ];
     };
     tex = {
-      description = "TeX Live with latexmk and biber, texlab and ltex-ls, for AUCTeX and lsp-ltex";
+      description = "TeX Live with latexmk and biber, texlab and ltex-ls-plus, for AUCTeX and lsp-ltex-plus";
       everyday = false;
       packages = [
         (texlive.combine { inherit (texlive) scheme-medium latexmk biber; })
         texlab
-        ltex-ls
+        ltex-ls-plus
       ];
     };
     debuggers = {

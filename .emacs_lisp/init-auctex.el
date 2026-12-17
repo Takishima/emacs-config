@@ -141,15 +141,12 @@ _PROCESS and _NAME are the ignored arguments of a `TeX-sentinel-function'."
   :mode ("\\.ris\\'")
   )
 
-(use-package lsp-ltex
+(use-package lsp-ltex-plus
   :straight t
-  :after (lsp-mode)
-  :hook (text-mode . (lambda ()
-                       (require 'lsp-ltex)
-                       (lsp-deferred)))
-  :custom
-  (lsp-ltex-version "15.2.0")
-  )
+  :if (executable-find "ltex-ls-plus")
+  :defer t
+  :init
+  (lsp-ltex-plus-enable-for-modes))
 
 (provide 'init-auctex)
 
