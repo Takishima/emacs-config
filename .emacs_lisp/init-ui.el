@@ -42,7 +42,7 @@
   (load-theme 'leuven t))
 
 (use-package which-key
-  :straight t
+  :straight nil
   :config
   (which-key-mode +1))
 

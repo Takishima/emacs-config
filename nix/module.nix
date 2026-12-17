@@ -91,7 +91,7 @@ in
       default = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.emacs else pkgs.emacs-pgtk;
       defaultText = lib.literalExpression "pkgs.emacs-pgtk, or pkgs.emacs on darwin";
       description = ''
-        Emacs to configure; the config needs 29.1 or newer.  Sets
+        Emacs to configure; the config needs 31 or newer.  Sets
         `programs.emacs.package' unless that is set explicitly.
       '';
     };
