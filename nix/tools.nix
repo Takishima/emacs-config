@@ -163,9 +163,9 @@ in
       ];
     };
     terraform = {
-      description = "terraform-lsp; terraform itself is unfree and left to the profile";
+      description = "terraform-ls; terraform itself is unfree and left to the profile";
       everyday = true;
-      packages = [ terraform-lsp ];
+      packages = [ terraform-ls ];
     };
     web = {
       description = "the HTML, CSS and TypeScript language servers";
