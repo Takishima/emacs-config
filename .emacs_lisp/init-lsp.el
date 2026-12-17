@@ -69,8 +69,6 @@
   (lsp-enable-on-type-formatting nil)
   (lsp-enable-indentation nil)
   (lsp-headerline-breadcrumb-enable t)
-  (lsp-pyls-plugins-autopep8-enabled nil)
-  (lsp-pyls-plugins-yapf-enabled t)
   )
 
 ;; CMake creates and removes directories such as `__cmake_systeminformation'
