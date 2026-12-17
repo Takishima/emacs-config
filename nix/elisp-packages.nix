@@ -63,7 +63,6 @@ rec {
     "flycheck-clang-analyzer"
     "flycheck-clang-tidy"
     "flycheck-elsa"
-    "flycheck-yamllint"
     "format-all"
     "gitlab-ci-mode"
     "gnuplot"
