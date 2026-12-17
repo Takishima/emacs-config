@@ -36,8 +36,8 @@ Shortening a comment that failed 1 or 2 does not fix it. Delete it.
 
 ## Keep the minimum Emacs version
 
-The config's own code targets Emacs 29.1 (`README.md` says why). Prefer the built-in forms that
-version has: `setopt` over `setq` for user options, `keymap-set` over `define-key`, `pos-eol` over
+The config targets Emacs 31 (`README.md` says why). Prefer the built-in forms that version has:
+`setopt` over `setq` for user options, `keymap-set` over `define-key`, `pos-eol` over
 `line-end-position`. Anything newer needs a `fboundp` or version guard.
 
 ## Reuse before you write

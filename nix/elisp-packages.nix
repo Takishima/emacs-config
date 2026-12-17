@@ -123,8 +123,6 @@ rec {
     "vertico"
     "vertico-prescient"
     "web-mode"
-    "wgrep"
-    "which-key"
     "whitespace-cleanup-mode"
     "yaml-mode"
     "yapfify"

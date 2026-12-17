@@ -32,6 +32,8 @@
                   (featurep feature)))
 (dolist (fn '(embark-eldoc-first-target vertico-grid-mode hydra-ros-main/body))
   (dn-smoke-check (format "%s autoloaded" fn) t (fboundp fn)))
+(dn-smoke-check "which-key is the one Emacs ships" t
+                (file-in-directory-p (locate-library "which-key") lisp-directory))
 (dn-smoke-check "config-require leaks filename" nil (boundp 'filename))
 (dn-smoke-check "dashboard worktrees item registered" 'dn-dashboard-insert-worktrees
                 (alist-get 'worktrees dashboard-item-generators))

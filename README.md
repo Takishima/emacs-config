@@ -1,6 +1,6 @@
 # My Emacs config
 
-This repository contains my Emacs configuration files. Tested on Emacs 31. The config's own code needs at least 29.1 (tree-sitter modes, `setopt`, `keymap-set`, `pos-eol`).
+This repository contains my Emacs configuration files. It needs Emacs 31 or newer: it relies on the which-key package Emacs ships since 30 and on the `grep-edit-mode` of 31 to edit grep buffers.
 
 # Installation
 

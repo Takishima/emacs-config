@@ -102,6 +102,8 @@ Each host must have the `direnv' executable in its default environment."
   )
 
 (use-package editorconfig
+  ;; Not the one Emacs ships: that one asks before setting a variable its mode
+  ;; has not declared safe, as with web-mode, AUCTeX and terraform-mode.
   :straight t
   :config
   (editorconfig-mode 1)

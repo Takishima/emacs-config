@@ -327,11 +327,6 @@ subdirectory as the root, so that consult searches the whole worktree."
   :hook
   (embark-collect-mode . consult-preview-at-point-mode))
 
-(use-package wgrep
-  :straight (:host github :repo "mhayashi1120/Emacs-wgrep" :files ("wgrep.el"))
-  :defer t
-)
-
 (provide 'init-completion)
 
 ;;; init-completion.el ends here
