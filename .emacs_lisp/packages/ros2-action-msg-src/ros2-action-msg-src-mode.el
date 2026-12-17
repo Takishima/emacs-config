@@ -52,18 +52,9 @@
   (format "\\(%s\\)[[:space:]]+\\([a-zA-Z0-9_]+\\)" (regexp-opt ros2-action-msg-src--keywords))
   "Regexp matching a declaration, with its type in group 1 and its name in 2.")
 
-(if (fboundp 'defvar-keymap)
-    ;; defvar-keymap is an Emacs 29.x addition
-    (defvar-keymap ros2-action-msg-src-mode-map
-      :doc "Keymap for ROS2 action/msg/srv mode."
-      :parent yaml-mode-map
-      )
-  (defvar ros2-action-msg-src-mode-map
-    (let ((map (make-sparse-keymap)))
-      (set-keymap-parent map yaml-mode-map)
-      map)
-    "Keymap for ROS2 action/msg/srv mode.")
-  )
+(defvar-keymap ros2-action-msg-src-mode-map
+  :doc "Keymap for ROS2 action/msg/srv mode."
+  :parent yaml-mode-map)
 
 (defvar ros2-action-msg-src--font-lock-defaults
   `((
