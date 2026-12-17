@@ -103,6 +103,10 @@
   (dn-smoke-check "t.cpp C-c C-f" 'clang-format-buffer
                   (key-binding (kbd "C-c C-f"))))
 
+(dolist (spec '(("Makefile" . makefile-gmake-mode) ("t.ris" . ris-mode)))
+  (with-current-buffer (dn-smoke-visit (car spec))
+    (dn-smoke-check (concat (car spec) " major-mode") (cdr spec) major-mode)))
+
 (require 'yasnippet)
 (with-current-buffer (dn-smoke-visit "CMakeLists.txt")
   (dn-smoke-check "own cmake snippets loaded" t
