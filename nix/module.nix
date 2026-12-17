@@ -25,6 +25,9 @@ let
     ;; Written by home-manager (programs.emacs-config); edit the flake, not this file.
     (setq dn-package-manager '${mode})
     ${lib.optionalString (!live) ''(setq config-local-dir "${cfg.localDir}/")''}
+    ${lib.optionalString (
+      cfg.packageQuickstart && cfg.manageElispPackages
+    ) ''(setq package-quickstart-file "${quickstart}/package-quickstart.el")''}
     (load "${src}/init.el" nil 'nomessage)
   '';
 
@@ -37,6 +40,15 @@ let
   fontPackages = lib.optionals cfg.tools.fonts.enable cfg.tools.fonts.packages;
 
   base = config.programs.emacs.finalPackage;
+
+  # What `package-quickstart-refresh' writes for the packages of `base'.
+  quickstart = pkgs.runCommand "emacs-config-package-quickstart" { nativeBuildInputs = [ base ]; } ''
+    mkdir $out
+    HOME=$TMPDIR emacs --batch --eval "(require 'package)" \
+      --eval "(setq package-quickstart-file \"$out/package-quickstart.el\")" \
+      -f package-quickstart-refresh
+    test -s $out/package-quickstart.elc
+  '';
 
   # home-manager's finalPackage with bin/emacs wrapped: the tools on PATH
   # and the mode in the environment, whatever launches it.
@@ -132,6 +144,21 @@ in
         instead of nixpkgs' snapshots, which lag by up to a few weeks.
         cache.nixos.org has none of those builds, so every bump of the
         emacs-overlay input rebuilds each package whose version moved.
+      '';
+    };
+
+    packageQuickstart = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Build package.el's quickstart file for the packages in the Emacs
+        wrapper and point `package-quickstart-file' at it, so startup loads
+        one byte-compiled file instead of the autoloads of each package.
+        The file is fixed at build time: a package installed afterwards with
+        package.el, or into a Nix profile rather than through
+        `programs.emacs.extraPackages', is then no longer activated.  Magit
+        also turns `magit-auto-revert-mode' on when it is first loaded rather
+        than at startup.  Has no effect without `manageElispPackages'.
       '';
     };
 
