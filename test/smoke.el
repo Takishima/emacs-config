@@ -25,7 +25,8 @@
 ;; Keep language servers from starting in batch.
 (advice-add 'lsp-deferred :override #'ignore)
 
-(dolist (feature '(lsp-mode yasnippet devdocs dn-timesheet embark vertico-grid))
+(dolist (feature '(lsp-mode lsp-ltex-plus yasnippet devdocs dn-timesheet embark
+                   vertico-grid))
   (dn-smoke-check (format "%s deferred at startup" feature) nil
                   (featurep feature)))
 (dolist (fn '(embark-eldoc-first-target vertico-grid-mode))

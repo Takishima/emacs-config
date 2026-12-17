@@ -82,7 +82,7 @@ rec {
     "khalel"
     "leuven-theme"
     "logview"
-    "lsp-ltex"
+    "lsp-ltex-plus"
     "lsp-mode"
     "lsp-pyright"
     "lsp-treemacs"
@@ -145,7 +145,6 @@ rec {
     "lsp-ui"
     "lsp-treemacs"
     "lsp-pyright"
-    "lsp-ltex"
     "dap-mode"
     "consult-lsp"
   ];
