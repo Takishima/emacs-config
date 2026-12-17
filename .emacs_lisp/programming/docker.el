@@ -38,10 +38,12 @@
 
 (use-package dockerfile-mode
   :straight t
+  :defer t
   )
 
 (use-package docker-compose-mode
   :straight t
+  :mode "/\\(?:docker-\\)?compose[^/]*\\.ya?ml\\'"
   )
 
 (provide 'init-prog-docker)

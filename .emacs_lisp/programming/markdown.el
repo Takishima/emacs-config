@@ -38,6 +38,7 @@
 
 (use-package markdown-mode
   :straight t
+  :defer t
   :custom
   (markdown-fontify-code-blocks-natively t)
 )

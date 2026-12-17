@@ -38,16 +38,20 @@
 
 (use-package ros
   :straight t
+  :commands (hydra-ros-main/body ros-set-workspace ros-go-to-package
+             ros-colcon-build-transient ros-colcon-test-transient)
   )
 
 (use-package ros2-action-msg-src-mode
   :straight nil
   :load-path (lambda () (concat config-packages-dir "ros2-action-msg-src"))
+  :commands ros2-action-msg-src-mode
   )
 
 (use-package ros2-keybindings-mode
   :straight nil
   :load-path (lambda () (concat config-packages-dir "ros2-keybindings"))
+  :commands ros2-keybindings-mode
   )
 
 (provide 'init-prog-ros)

@@ -63,10 +63,12 @@
   )
 
 (use-package aio
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package epg
   :straight nil
+  :defer t
   :custom
   (epg-pinentry-mode 'loopback))
 

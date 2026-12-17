@@ -36,7 +36,8 @@
 (require 'config-functions (concat config-dir "functions.el"))
 
 (use-package highlight-indentation
-  :straight t)
+  :straight t
+  :defer t)
 
 (when (treesit-available-p)
   (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode)))
@@ -68,19 +69,24 @@
   )
 
 (use-package python-insert-docstring
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package blacken
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package python-black
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package python-isort
-  :straight t)
+  :straight t
+  :after python)
 
 (use-package ruff-format
-  :straight t)
+  :straight t
+  :after python)
 
 (use-package lsp-pyright
   :straight t
@@ -107,18 +113,17 @@
 
 (use-package pyvenv
   :straight t
-  :after python
-  :config
-  (defun dn-activate-pyvenv ()
-    "Activate python environment according to the `.venv' file."
-    (interactive)
-    (pyvenv-mode)
-    (let* ((pdir (projectile-project-root)) (pfile (concat pdir ".venv")))
-      (if (file-exists-p pfile)
-          (pyvenv-workon (with-temp-buffer
-                           (insert-file-contents pfile)
-                           (nth 0 (split-string (buffer-string))))))))
-  )
+  :after python)
+
+(defun dn-activate-pyvenv ()
+  "Activate python environment according to the `.venv' file."
+  (interactive)
+  (pyvenv-mode)
+  (let* ((pdir (projectile-project-root)) (pfile (concat pdir ".venv")))
+    (if (file-exists-p pfile)
+        (pyvenv-workon (with-temp-buffer
+                         (insert-file-contents pfile)
+                         (nth 0 (split-string (buffer-string))))))))
 
 (use-package cython-mode
   :straight t
@@ -129,6 +134,7 @@
 
 (use-package yapfify
   :straight t
+  :after python
   :bind
   (:map python-base-mode-map
         ("C-c C-y" . yapfify-region-or-buffer))
@@ -179,10 +185,12 @@
 
 (use-package sphinx-mode
   :straight t
+  :commands (sphinx-compile sphinx-compile-and-view)
   )
 
 (use-package sphinx-doc
-  :straight t)
+  :straight t
+  :defer t)
 
 (provide 'init-prog-python)
 

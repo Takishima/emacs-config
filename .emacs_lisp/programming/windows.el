@@ -37,7 +37,8 @@
 (require 'config-functions (concat config-dir "functions.el"))
 
 (use-package powershell
-  :straight t)
+  :straight t
+  :defer t)
 
 (provide 'init-prog-windows)
 

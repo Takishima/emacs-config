@@ -26,10 +26,11 @@
 (advice-add 'lsp-deferred :override #'ignore)
 
 (dolist (feature '(lsp-mode lsp-ltex-plus copilot yasnippet devdocs dn-timesheet
-                   embark vertico-grid))
+                   embark vertico-grid org python consult markdown-mode
+                   pacfiles-mode ros tramp))
   (dn-smoke-check (format "%s deferred at startup" feature) nil
                   (featurep feature)))
-(dolist (fn '(embark-eldoc-first-target vertico-grid-mode))
+(dolist (fn '(embark-eldoc-first-target vertico-grid-mode hydra-ros-main/body))
   (dn-smoke-check (format "%s autoloaded" fn) t (fboundp fn)))
 (dn-smoke-check "config-require leaks filename" nil (boundp 'filename))
 (dn-smoke-check "dashboard worktrees item registered" 'dn-dashboard-insert-worktrees
@@ -103,7 +104,16 @@
   (dn-smoke-check "t.cpp C-c C-f" 'clang-format-buffer
                   (key-binding (kbd "C-c C-f"))))
 
-(dolist (spec '(("Makefile" . makefile-gmake-mode) ("t.ris" . ris-mode)))
+(with-current-buffer (dn-smoke-visit "t.py")
+  (dn-smoke-check "t.py C-c C-y" 'yapfify-region-or-buffer
+                  (key-binding (kbd "C-c C-y")))
+  (dn-smoke-check "t.py C-c i"
+                  'python-insert-docstring-with-google-style-at-point
+                  (key-binding (kbd "C-c i"))))
+
+(dolist (spec '(("Makefile" . makefile-gmake-mode) ("t.ris" . ris-mode)
+                ("compose.yaml" . docker-compose-mode)
+                ("docker-compose.dev.yml" . docker-compose-mode)))
   (with-current-buffer (dn-smoke-visit (car spec))
     (dn-smoke-check (concat (car spec) " major-mode") (cdr spec) major-mode)))
 
@@ -117,6 +127,7 @@
 
 (with-current-buffer (dn-smoke-visit "t.tex")
   (dn-smoke-check "t.tex major-mode" 'LaTeX-mode major-mode)
+  (dn-smoke-check "t.tex orgtbl-mode" t (bound-and-true-p orgtbl-mode))
   (dn-smoke-check "t.tex latexmk command" t
                   (and (assoc "latexmk" TeX-command-list) t))
   (dn-smoke-check "TeX-run-Biber is AUCTeX's compiled definition" t

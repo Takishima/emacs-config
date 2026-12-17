@@ -40,6 +40,7 @@
 
 (defvar mac-command-modifier)
 (defvar mac-option-modifier)
+(defvar c++-mode-map)
 (defvar c++-ts-mode-map)
 (defvar rst-mode-map)
 (declare-function do-applescript "nsfns.m" (script))

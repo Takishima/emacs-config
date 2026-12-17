@@ -34,6 +34,9 @@
 ;;; Code:
 
 (require 'use-package)
+;; For `with-parsed-tramp-file-name'.  `eval-when-compile' would also load
+;; TRAMP whenever this file is loaded as source.
+(cl-eval-when (compile) (require 'tramp))
 
 (use-package projectile
   :straight t
@@ -41,10 +44,12 @@
   (projectile-mode +1))
 
 (use-package projectile-ripgrep
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package ztree
   :straight t
+  :defer t
 )
 
 (use-package bufler
@@ -57,7 +62,8 @@
   )
 
 (use-package dtrt-indent
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package project-directory
   :straight nil)
@@ -103,14 +109,17 @@ Each host must have the `direnv' executable in its default environment."
 
 (use-package editorconfig-generate
   :straight t
+  :defer t
   )
 
 (use-package editorconfig-domain-specific
   :straight t
+  :defer t
   )
 
 (use-package editorconfig-custom-majormode
-  :straight t)
+  :straight t
+  :defer t)
 
 (provide 'init-project)
 
