@@ -92,8 +92,7 @@
   :defer t
   )
 
-(when (and (fboundp 'treesit-available-p)
-           (treesit-available-p))
+(when (treesit-available-p)
   
   (setq treesit-language-source-alist
         '((bash "https://github.com/tree-sitter/tree-sitter-bash")

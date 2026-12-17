@@ -194,12 +194,7 @@ TEST? is non-nil when `lsp-server-present?' only checks for the server."
       orig-result)))
 
 (when (executable-find "emacs-lsp-booster")
-  (advice-add (if (progn (require 'json)
-                         (fboundp 'json-parse-buffer))
-                  'json-parse-buffer
-                'json-read)
-              :around
-              #'dn-lsp-booster--advice-json-parse)
+  (advice-add 'json-parse-buffer :around #'dn-lsp-booster--advice-json-parse)
   (advice-add 'lsp-resolve-final-command :around #'dn-lsp-booster--advice-final-command))
 
 (use-package lsp-treemacs
