@@ -229,6 +229,28 @@
               grep -qF ${pkgs.delta}/bin ${emacs}/bin/emacs
               touch $out
             '';
+          quickstart =
+            let
+              cfg =
+                (homeConfig {
+                  programs.emacs-config = {
+                    enable = true;
+                    packageQuickstart = true;
+                  };
+                }).config;
+              init = pkgs.writeText "init.el" cfg.home.file.".emacs.d/init.el".text;
+            in
+            pkgs.runCommand "emacs-config-quickstart"
+              { nativeBuildInputs = [ cfg.programs.emacs-config.finalPackage ]; }
+              ''
+                HOME=$TMPDIR emacs --batch \
+                  --eval "$(grep -F '(setq package-quickstart-file ' ${init})" \
+                  -f package-activate-all --eval \
+                  '(kill-emacs (if (and (fboundp (quote magit-status))
+                                        (load-history-filename-element "package-quickstart"))
+                                   0 1))'
+                touch $out
+              '';
         }
       );
     };
