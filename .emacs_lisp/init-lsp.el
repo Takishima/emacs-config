@@ -69,15 +69,6 @@
   (lsp-headerline-breadcrumb-enable t)
   (lsp-pyls-plugins-autopep8-enabled nil)
   (lsp-pyls-plugins-yapf-enabled t)
-  :config
-  (lsp-defcustom lsp-nix-nil-flake-impure nil
-    "Use --impure flag when evaluating flake inputs.
-Enable this if your flake or its inputs require impure evaluation."
-    :type 'boolean
-    :group 'lsp-nix-nil
-    :lsp-path "nil.nix.flake.impure"
-    :package-version '(lsp-mode . "9.0.0"))
-  (setopt lsp-nix-nil-flake-impure t)
   )
 
 ;; CMake creates and removes directories such as `__cmake_systeminformation'
