@@ -38,6 +38,7 @@
 
 (use-package adoc-mode
   :straight t
+  :defer t
   )
 
 (provide 'init-prog-adoc)

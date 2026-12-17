@@ -103,6 +103,8 @@ The values are saved in `latex-help-cmd-alist' for speed."
               (add-to-list 'latex-help-cmd-alist (cons key value))))))
     latex-help-cmd-alist)
 
+  ;; Org registers its own autoloads only once it is loaded.
+  (autoload 'turn-on-orgtbl "org-table")
   (add-hook 'TeX-mode-hook 'turn-on-orgtbl)
   (add-hook 'LaTeX-mode-hook 'flyspell-mode)
   (add-hook 'LaTeX-mode-hook 'turn-on-reftex)

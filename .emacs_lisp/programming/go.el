@@ -39,7 +39,8 @@
 ;; go-mode is installed so third-party utilities that hook go-mode-hook keep
 ;; working; .go files are remapped to go-ts-mode via major-mode-remap-alist.
 (use-package go-mode
-  :straight t)
+  :straight t
+  :defer t)
 
 (when (treesit-available-p)
   (add-to-list 'major-mode-remap-alist '(go-mode . go-ts-mode)))

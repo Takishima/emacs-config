@@ -36,6 +36,7 @@
 
 (use-package cmake-font-lock
   :straight t
+  :defer t
   :custom
   (cmake-font-lock-modes '(cmake-mode cmake-ts-mode))
   )
@@ -91,7 +92,8 @@
   )
 
 (use-package pacfiles-mode
-  :straight t)
+  :straight t
+  :defer t)
 
 (provide 'init-prog-build-systems)
 

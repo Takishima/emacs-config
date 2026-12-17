@@ -34,14 +34,16 @@
 ;;; Code:
 
 (require 'use-package)
-(require 'org)
 
 (defun dn-magit-split-height-threshold ()
   "Set `split-height-threshold' to 200 in the current magit buffer."
   (setq-local split-height-threshold 200))
 
+(declare-function org-read-date "org")
+
 (defun dn-magit-org-read-date (&rest _ignored)
   "Read a date with `org-read-date', ignoring the transient reader arguments."
+  (require 'org)
   (org-read-date))
 
 (use-package magit

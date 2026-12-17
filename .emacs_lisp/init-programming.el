@@ -52,9 +52,11 @@
 (use-package datetime
   :straight  (datetime :type git :host github :repo "doublep/datetime"
                        :fork (:host github
-                                    :repo "Takishima/datetime")))
+                                    :repo "Takishima/datetime"))
+  :defer t)
 (use-package logview
   :straight t
+  :defer t
   :custom
   (logview-completing-read-function 'completing-read)
   (logview-additional-submodes '(("ROS2" (format . "[LEVEL] [TIMESTAMP] [NAME]:") (levels . "SLF4J")
@@ -87,6 +89,7 @@
 
 (use-package format-all
   :straight t
+  :defer t
   )
 
 (when (and (fboundp 'treesit-available-p)

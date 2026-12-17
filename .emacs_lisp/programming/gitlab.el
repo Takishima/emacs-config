@@ -38,6 +38,7 @@
 
 (use-package gitlab-ci-mode
   :straight t
+  :defer t
   )
 
 (provide 'init-prog-gitlab)

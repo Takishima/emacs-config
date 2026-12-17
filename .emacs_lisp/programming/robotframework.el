@@ -38,6 +38,7 @@
 
 (use-package robot-mode
   :straight (:host github :repo "kopoli/robot-mode" :files ("*.el"))
+  :defer t
   )
 
 (provide 'init-prog-robotframework)

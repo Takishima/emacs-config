@@ -81,7 +81,8 @@
               ("C-c c" . recompile)))
 
 (use-package cuda-mode
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package modern-cpp-font-lock
   :straight t
@@ -92,6 +93,7 @@
 
 (use-package google-c-style
   :straight t
+  :defer t
   )
 
 (use-package flycheck-clang-analyzer

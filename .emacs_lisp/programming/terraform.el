@@ -38,10 +38,12 @@
 
 (use-package terraform-mode
   :straight t
+  :defer t
   )
 
 (use-package hcl-mode
   :straight t
+  :defer t
   )
 
 (provide 'init-prog-terraform)

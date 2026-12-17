@@ -44,6 +44,7 @@
 
 (use-package flycheck-elsa
   :straight t
+  :defer t
   )
 
 (provide 'init-prog-elisp)

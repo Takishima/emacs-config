@@ -199,6 +199,7 @@ with empty input."
 
 (use-package consult
   :straight t
+  :functions consult--customize-put
   :bind (
          ("C-s" . consult-line)
          ("C-c M-x" . consult-mode-command)
@@ -299,7 +300,8 @@ subdirectory as the root, so that consult searches the whole worktree."
   )
 
 (use-package consult-flycheck
-  :straight t)
+  :straight t
+  :defer t)
 
 (use-package embark
   :straight t
@@ -327,6 +329,7 @@ subdirectory as the root, so that consult searches the whole worktree."
 
 (use-package wgrep
   :straight (:host github :repo "mhayashi1120/Emacs-wgrep" :files ("wgrep.el"))
+  :defer t
 )
 
 (provide 'init-completion)
