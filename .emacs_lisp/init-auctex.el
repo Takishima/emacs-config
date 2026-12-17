@@ -138,7 +138,7 @@ _PROCESS and _NAME are the ignored arguments of a `TeX-sentinel-function'."
 
 (use-package ris
   :straight nil
-  :mode ("\\.ris\\'")
+  :mode ("\\.ris\\'" . ris-mode)
   )
 
 (use-package lsp-ltex-plus

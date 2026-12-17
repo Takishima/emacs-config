@@ -74,7 +74,9 @@
 
 (use-package make-mode
   :straight nil
-  :mode ("Makefile\\'" "makefile\\'" "Make.obj\\'")
+  :mode (("Makefile\\'" . makefile-gmake-mode)
+         ("makefile\\'" . makefile-gmake-mode)
+         ("Make.obj\\'" . makefile-gmake-mode))
   )
 
 (defun dn-pkgbuild-srcinfo-on-save ()
