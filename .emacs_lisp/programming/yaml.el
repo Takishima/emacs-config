@@ -39,9 +39,6 @@
   (yaml-mode . flycheck-mode)
   )
 
-(use-package flycheck-yamllint
-  :straight t)
-
 (provide 'init-prog-yaml)
 
 ;;; yaml.el ends here
