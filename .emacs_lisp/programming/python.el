@@ -89,8 +89,7 @@
   :after lsp-mode
   :hook (python-base-mode . (lambda ()
                               (config-unless-system 'darwin
-                                (require 'lsp-pyright)
-                                (lsp-deferred))))
+                                (require 'lsp-pyright))))
   :custom
   (lsp-pyright-auto-import-completions nil)
   (lsp-pyright-typechecking-mode "off")

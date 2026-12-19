@@ -22,8 +22,12 @@
   "Visit a new file NAME in `dn-smoke-dir' and return its buffer."
   (find-file-noselect (expand-file-name name dn-smoke-dir)))
 
+(defvar dn-smoke-lsp-starts 0
+  "Number of `lsp-deferred' calls since a check last reset it.")
+
 ;; Keep language servers from starting in batch.
-(advice-add 'lsp-deferred :override #'ignore)
+(advice-add 'lsp-deferred :override
+            (lambda () (setq dn-smoke-lsp-starts (1+ dn-smoke-lsp-starts))))
 
 (dolist (feature '(lsp-mode lsp-ltex-plus copilot yasnippet devdocs dn-timesheet
                    embark vertico-grid org python consult markdown-mode
@@ -184,7 +188,11 @@
   (dn-smoke-check "lsp-mode compiled for plists" "x"
                   (condition-case err
                       (lsp:hover-contents (lsp--read-json "{\"contents\":\"x\"}"))
-                    (error err))))
+                    (error err)))
+  (dolist (file '("once.go" "once.nix" "once.py"))
+    (setq dn-smoke-lsp-starts 0)
+    (dn-smoke-visit file)
+    (dn-smoke-check (concat file " lsp-deferred calls") 1 dn-smoke-lsp-starts)))
 
 (when (eq dn-package-manager 'nix)
   (dn-smoke-check "system-packages-install refused in nix mode" t

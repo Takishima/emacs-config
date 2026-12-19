@@ -16,7 +16,7 @@
 
 (use-package nix-mode
   :straight t
-  :hook (nix-mode . lsp-deferred)
+  :defer t
   :config
   (add-hook 'nix-mode-hook
             (lambda () (progn
