@@ -22,7 +22,6 @@ rec {
     "auctex"
     "auth-source-1password"
     "auto-rename-tag"
-    "blacken"
     "browse-kill-ring"
     "bufler"
     "clang-format"

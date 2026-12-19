@@ -72,10 +72,6 @@
   :straight t
   :defer t)
 
-(use-package blacken
-  :straight t
-  :defer t)
-
 (use-package python-black
   :straight t
   :defer t)
