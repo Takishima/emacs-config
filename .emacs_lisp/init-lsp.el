@@ -52,8 +52,7 @@
                         (unless (cl-some 'derived-mode-p dn-lsp-mode-disabled)
                           (lsp-deferred))
                         ))
-         ((c++-mode markdown-mode yaml-mode conf-toml-mode toml-ts-mode LaTeX-mode
-           nxml-mode)
+         ((markdown-mode yaml-mode conf-toml-mode toml-ts-mode LaTeX-mode nxml-mode)
           . lsp-deferred)
          (lsp-mode . lsp-enable-which-key-integration))
   :custom
