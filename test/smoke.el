@@ -117,7 +117,9 @@
                   'python-insert-docstring-with-google-style-at-point
                   (key-binding (kbd "C-c i"))))
 
-(dolist (spec '(("Makefile" . makefile-gmake-mode) ("t.ris" . ris-mode)
+;; The prefixed name goes first: loading the mode registers its own pattern.
+(dolist (spec '(("prod.docker-compose.yml" . docker-compose-mode)
+                ("Makefile" . makefile-gmake-mode) ("t.ris" . ris-mode)
                 ("compose.yaml" . docker-compose-mode)
                 ("docker-compose.dev.yml" . docker-compose-mode)))
   (with-current-buffer (dn-smoke-visit (car spec))

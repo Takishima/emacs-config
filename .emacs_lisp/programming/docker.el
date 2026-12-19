@@ -43,7 +43,7 @@
 
 (use-package docker-compose-mode
   :straight t
-  :mode "/\\(?:docker-\\)?compose[^/]*\\.ya?ml\\'"
+  :mode "\\(?:docker-compose\\|/compose\\)[^/]*\\.ya?ml\\'"
   )
 
 (provide 'init-prog-docker)
