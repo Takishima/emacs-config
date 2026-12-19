@@ -62,7 +62,6 @@
   :functions cmake-format-buffer
   :hook
   ((cmake-mode cmake-ts-mode) . cmake-format-mode)
-  (cmake-mode . lsp-deferred)
   :config
   (with-eval-after-load 'cmake-mode
     (keymap-set cmake-mode-map "C-c C-f" #'cmake-format-buffer))

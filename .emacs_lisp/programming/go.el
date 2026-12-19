@@ -53,8 +53,7 @@
   :straight nil
   :mode (("\\.go\\'"     . go-ts-mode)
          ("/go\\.mod\\'" . go-mod-ts-mode))
-  :hook ((go-ts-mode . lsp-deferred)
-         (go-ts-mode . dn-go-enable-format-on-save))
+  :hook (go-ts-mode . dn-go-enable-format-on-save)
   :custom
   (go-ts-mode-indent-offset 4)
   :config
