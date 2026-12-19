@@ -93,43 +93,6 @@
   )
 
 (when (treesit-available-p)
-  
-  (setq treesit-language-source-alist
-        '((bash "https://github.com/tree-sitter/tree-sitter-bash")
-          (c "https://github.com/tree-sitter/tree-sitter-c")
-          (cpp "https://github.com/tree-sitter/tree-sitter-cpp")
-          (css "https://github.com/tree-sitter/tree-sitter-css")
-          (cmake "https://github.com/uyha/tree-sitter-cmake")
-          (dockerfile "https://github.com/camdencheek/tree-sitter-dockerfile")
-          (go "https://github.com/tree-sitter/tree-sitter-go")
-          (html "https://github.com/tree-sitter/tree-sitter-html")
-          (javascript "https://github.com/tree-sitter/tree-sitter-javascript" "master" "src")
-          (json "https://github.com/tree-sitter/tree-sitter-json")
-          (make "https://github.com/alemuller/tree-sitter-make")
-          (markdown "https://github.com/ikatyang/tree-sitter-markdown")
-          (nix "https://github.com/nix-community/tree-sitter-nix")
-          (python "https://github.com/tree-sitter/tree-sitter-python")
-          (rust "https://github.com/tree-sitter/tree-sitter-rust")
-          (toml "https://github.com/tree-sitter/tree-sitter-toml")
-          (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
-          (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
-          (yaml "https://github.com/ikatyang/tree-sitter-yaml")))
-
-  (defun dn-treesit-install-all-grammars ()
-    "Install all treesit grammars defined in `treesit-language-source-alist'."
-    (interactive)
-    (dolist (grammar treesit-language-source-alist)
-      (let ((lang (car grammar)))
-        (unless (treesit-language-available-p lang)
-          (message "Installing treesit grammar for %s..." lang)
-          (treesit-install-language-grammar lang)))))
-
-  (advice-add 'treesit-parser-create :before
-              (lambda (language &rest _)
-                (unless (treesit-language-available-p language)
-                  (message "Auto-installing treesit grammar for %s..." language)
-                  (treesit-install-language-grammar language))))
-
   (add-to-list 'major-mode-remap-alist '(conf-toml-mode . toml-ts-mode))
   (add-to-list 'major-mode-remap-alist '(sh-mode . bash-ts-mode)))
 
